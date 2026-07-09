@@ -1,0 +1,32 @@
+agents:
+  diffusion_agent_dire:
+    enabled: False
+    module: agents.diffusion_agent.dire_agent
+    class: DIREAgent
+    params:
+      dire_repo_path: models/DIRE
+      checkpoints_dir: checkpoints/dire
+      aggregation: max
+      use_cpu: false
+
+  universal_agent_ufd:
+    enabled: true
+    module: agents.universalfd_agent.universalfd_agent
+    class: UniversalFakeDetectAgent
+    params:
+      checkpoint_path: models/UniversalFakeDetect/pretrained_weights/fc_weights.pth
+      arch: "CLIP:ViT-L/14"
+      use_cpu: true
+  auxiliary_agent:
+    enabled: true
+    module: agents.linear_probe_agent.linear_probe_agent
+    class: LinearProbeAgent
+    params:
+      checkpoint_path: checkpoints/linear_probe/auxiliary_v1.pt
+      clip_arch: "ViT-L/14"
+      agent_name: auxiliary_agent
+      use_cpu: false
+
+pipeline:
+  max_workers: 4
+

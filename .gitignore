@@ -42,3 +42,6 @@ checkpoints/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Offline pip wheel cache (downloaded for restricted-network installs, not project code)
+fastapi_wheels/

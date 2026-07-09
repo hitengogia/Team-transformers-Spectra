@@ -110,3 +110,40 @@ fusion module, or explainability layer, as long as they conform to this contract
 - Exact fusion algorithm (rule-based weighted confidence vs. a learned fusion model) —
   currently leaning rule-based for v1, learned fusion as a v2 upgrade.
 - Whether DINOv2 eventually gets its own detection head and becomes a full agent.
+
+---
+
+## 9. DIRE agent disabled — root cause identified, environment-blocked, not a wrapper bug
+
+**Decision:** Disable `diffusion_agent_dire` (`enabled: false`) rather than
+attempt a repair on this server.
+
+**What was actually happening:** DIRE (Diffusion Reconstruction Error)
+requires a two-stage pipeline — (1) reconstruct the image through a
+diffusion model's forward/reverse process to produce a residual "DIRE
+image," then (2) classify *that* residual. `checkpoints/dire/` only ever
+contained the stage-2 classifiers. Stage 1 was never run. Every result
+DIRE produced, including the original single-image verification, was the
+classifier scoring a raw photo it was never trained to see.
+
+**Evidence:** Tested across 5 unrelated images (3 real-labeled, 2
+fake-labeled, 3 different source datasets). `celebahq_sdv2.pth` returned
+exactly `1.0000` every time; `lsun_iddpm`/`imagenet_adm` returned exactly
+`0.0` every time — a near-constant, input-invariant output regardless of
+what image was fed in. Confirmed directly against `demo.py` (bypassing our
+wrapper entirely) — same behavior, ruling out a wrapper bug.
+
+**Why it's not being fixed right now:** Stage 1 (`compute_dire.py`) hard-
+requires `mpi4py` and a working MPI runtime (`MPI.COMM_WORLD`,
+`dist_util.setup_dist`) — no such runtime exists on this server
+(`which mpirun` returns nothing), and this account has no sudo access
+(confirmed via `sudo -l`) to install one. This is a genuine environment
+blocker, not a time/effort tradeoff — there is no path to fix this on the
+current server.
+
+**Path forward, if ever revisited:** Needs a different machine with root
+access to install an MPI runtime, plus a separate domain-matched diffusion
+checkpoint (~2GB+) per classifier checkpoint already vendored, plus
+adapting `compute_dire.py`'s batch/distributed invocation for single-image
+use. Not attempted here given `universal_agent_ufd` and `auxiliary_agent`
+are both genuinely discriminating today.

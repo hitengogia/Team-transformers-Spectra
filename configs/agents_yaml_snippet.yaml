@@ -1,0 +1,22 @@
+# Merge this under the existing `agents:` key in configs/agents.yaml --
+# don't overwrite the file, it already has diffusion_agent_dire and
+# universal_agent_ufd entries that are confirmed working.
+#
+# enabled: false until a checkpoint actually exists at the path below --
+# flip it after scripts/train_linear_probe.py finishes and produces one.
+#
+# agent_name is deliberately "auxiliary_agent", not "gan_agent" -- see
+# docs/TRAINING_NOTES.md for why. Rename the key (and agent_name param)
+# to something like "gan_agent" only if you trained it on genuinely
+# GAN-specific data (e.g. FF++'s NeuralTextures subset specifically),
+# not the general 0_real/1_fake split.
+
+  auxiliary_agent:
+    enabled: false
+    module: agents.linear_probe_agent.linear_probe_agent
+    class: LinearProbeAgent
+    params:
+      checkpoint_path: checkpoints/linear_probe/auxiliary_v1.pt
+      clip_arch: "ViT-L/14"
+      agent_name: auxiliary_agent
+      use_cpu: false
