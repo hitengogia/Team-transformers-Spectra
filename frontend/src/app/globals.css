@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  @apply bg-bg-base text-text-primary font-body antialiased;
+}
+
+::selection {
+  @apply bg-spectrum-mid/30 text-text-primary;
+}
+
+/* Signature evidence-tag clip corner, used by AgentCard from Phase 2 on.
+   Defined globally since Tailwind's JIT doesn't reliably pick up the
+   arbitrary clip-path value inline in every consuming component. */
+.evidence-tag {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
