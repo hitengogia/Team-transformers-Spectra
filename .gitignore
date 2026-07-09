@@ -27,7 +27,8 @@ outputs/
 datasets/
 
 # Model checkpoints
-checkpoints/
+checkpoints/*
+!checkpoints/agent_accuracy.json
 
 # Model weights
 *.pth

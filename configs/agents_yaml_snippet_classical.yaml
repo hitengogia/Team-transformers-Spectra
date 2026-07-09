@@ -1,0 +1,38 @@
+# Merge under the existing `agents:` key in configs/agents.yaml, alongside
+# diffusion_agent_dire, universal_agent_ufd, auxiliary_agent.
+#
+# All three are classical signal-processing techniques, not trained
+# classifiers -- no checkpoint_path needed, load_model() is a no-op.
+# Enabled by default since they need no training/checkpoint to work,
+# unlike auxiliary_agent. See docs/CLASSICAL_AGENTS.md before trusting
+# their output on anything important -- each has a real, tested
+# limitation documented in its own reasoning text and docstring.
+
+  gan_agent:
+    enabled: true
+    module: agents.gan_agent.gan_agent
+    class: GANAgent
+    params:
+      resize_to: 256
+      peak_ratio_threshold: 2.2
+      agent_name: gan_agent
+
+  vae_agent:
+    enabled: true
+    module: agents.vae_agent.vae_agent
+    class: VAEAgent
+    params:
+      resize_to: 256
+      low_threshold: 0.12
+      high_threshold: 0.22
+      agent_name: vae_agent
+
+  compression_agent:
+    enabled: true
+    module: agents.compression_agent.compression_agent
+    class: CompressionAgent
+    params:
+      ela_quality: 90
+      low_threshold: 8.0
+      high_threshold: 20.0
+      agent_name: compression_agent

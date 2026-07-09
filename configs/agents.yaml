@@ -26,7 +26,34 @@ agents:
       clip_arch: "ViT-L/14"
       agent_name: auxiliary_agent
       use_cpu: false
+  gan_agent:
+    enabled: true
+    module: agents.gan_agent.gan_agent
+    class: GANAgent
+    params:
+      resize_to: 256
+      peak_ratio_threshold: 2.2
+      agent_name: gan_agent
 
+  vae_agent:
+    enabled: true
+    module: agents.vae_agent.vae_agent
+    class: VAEAgent
+    params:
+      resize_to: 256
+      low_threshold: 0.12
+      high_threshold: 0.22
+      agent_name: vae_agent
+
+  compression_agent:
+    enabled: true
+    module: agents.compression_agent.compression_agent
+    class: CompressionAgent
+    params:
+      ela_quality: 90
+      low_threshold: 8.0
+      high_threshold: 20.0
+      agent_name: compression_agent
 pipeline:
   max_workers: 4
 

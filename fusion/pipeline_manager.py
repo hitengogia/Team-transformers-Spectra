@@ -10,7 +10,7 @@ re-initializing CUDA contexts per process. Revisit this if/when agents load
 models fully in-process and start doing heavy CPU-side preprocessing.
 """
 
-from fusion.evidence_fusion import fuse
+from fusion.evidence_fusion import fuse, load_agent_accuracies
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any, Dict, List
 
@@ -44,5 +44,5 @@ class PipelineManager:
                         "agent_name": agent.name,
                         "error": str(exc),
                     }
-        results["fusion"] = fuse(results)
+        results["fusion"] = fuse(results, load_agent_accuracies())
         return results
